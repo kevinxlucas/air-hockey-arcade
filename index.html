@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <title>Air Hockey Arcade</title>
+    <meta name="description" content="Air Hockey digital full screen para iPhone: dois jogadores, treino com IA, som, vibração e níveis." />
+    <meta name="theme-color" content="#08142f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Air Hockey" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Mesa digital de Air Hockey"></canvas>
+
+      <section id="menu" class="panel active" aria-label="Menu inicial">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="paddle red"></span><span class="puck"></span><span class="paddle blue"></span>
+        </div>
+        <h1>Air Hockey<br><span>Arcade</span></h1>
+        <p>Rápido, fluido e feito para dois dedos no mesmo iPhone.</p>
+        <button id="playBtn" class="primary">Jogar</button>
+        <button id="trainingBtn">Treino</button>
+        <button id="optionsBtn">Opções</button>
+      </section>
+
+      <section id="options" class="panel" aria-label="Opções">
+        <h2>Opções</h2>
+        <label class="toggle"><span>Som</span><input id="soundToggle" type="checkbox" checked /></label>
+        <label class="toggle"><span>Vibração</span><input id="hapticsToggle" type="checkbox" checked /></label>
+        <label><span>Golos para vencer</span><input id="targetScore" type="number" min="3" max="21" value="7" /></label>
+        <label><span>Dificuldade IA</span>
+          <select id="aiDifficulty">
+            <option value="easy">Fácil</option>
+            <option value="medium" selected>Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </label>
+        <button id="backBtn" class="primary">Voltar</button>
+      </section>
+
+      <section id="pause" class="panel compact" aria-label="Pausa">
+        <h2 id="pauseTitle">Pausa</h2>
+        <p id="pauseText">O jogo está em pausa.</p>
+        <button id="resumeBtn" class="primary">Continuar</button>
+        <button id="restartBtn">Reiniciar</button>
+        <button id="menuBtn">Menu</button>
+      </section>
+
+      <div id="hud" aria-live="polite">
+        <div class="side left"><span id="p1Label">Jogador 1</span><strong id="p1Score">0</strong><small id="p1Level">Nível 1</small></div>
+        <button id="pauseBtn" aria-label="Pausar">Ⅱ</button>
+        <div class="side right"><span id="p2Label">Jogador 2</span><strong id="p2Score">0</strong><small id="p2Level">Nível 1</small></div>
+      </div>
+
+      <div id="countdown" aria-live="assertive"></div>
+      <div id="rotateHint">Roda o iPhone para horizontal</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
