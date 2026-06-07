@@ -1,0 +1,14 @@
+{
+  "name": "Air Hockey Arcade",
+  "short_name": "Air Hockey",
+  "description": "Air Hockey digital full screen para iPhone com dois jogadores e modo treino.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#08142f",
+  "theme_color": "#08142f",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/apple-touch-icon.svg", "sizes": "180x180", "type": "image/svg+xml" }
+  ]
+}
